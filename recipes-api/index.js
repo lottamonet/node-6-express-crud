@@ -30,11 +30,16 @@ async function getAllRecipes() {
   return parsedData;
 }
 
-// 2. getOneRecipe(index)
+// 2. getOneRecipe(index) -This function takes an index as an argument and returns the recipe at that index from the recipes-data.json file.
+// parameter: index (number)
 async function getOneRecipe(index) {
+  // read the file
   const data = await fs.readFile("recipes-data.json", "utf8");
+  // parse the JSON data
   const parsedData = JSON.parse(data);
+  // get the recipe at the specified index
   const recipe = parsedData[index];
+  // return the recipe
   return recipe;
 }
 
